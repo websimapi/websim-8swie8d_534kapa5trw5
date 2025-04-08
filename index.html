@@ -1,0 +1,107 @@
+<html>
+<head>
+  <title>Twitch Chat Viewer</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #connect-form {
+      margin-bottom: 20px;
+    }
+
+    #channel-input {
+      padding: 8px;
+      font-size: 16px;
+      border: 2px solid #6441A4;
+      border-radius: 4px;
+      margin-right: 10px;
+      width: 200px;
+    }
+
+    #connect-btn {
+      padding: 8px 16px;
+      font-size: 16px;
+      background: #6441A4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #connect-btn:hover {
+      background: #7454B3;
+    }
+
+    #chat-box {
+      height: 500px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .chat-message {
+      padding: 4px 0;
+      word-wrap: break-word;
+    }
+
+    .username {
+      font-weight: bold;
+      color: #6441A4;
+    }
+
+    .timestamp {
+      color: #666;
+      font-size: 0.8em;
+      margin-right: 5px;
+    }
+
+    .status {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .status.connected {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status.disconnected {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Twitch Chat Viewer</h1>
+    
+    <div id="connect-form">
+      <input type="text" id="channel-input" placeholder="Enter channel name">
+      <button id="connect-btn">Connect</button>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="chat-box"></div>
+  </div>
+
+  <script src="tmi.js"></script>
+  <script src="chat.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
